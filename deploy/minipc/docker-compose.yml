@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    image: revenue-audit-prototype:latest
+    container_name: revenue-audit-prototype
+    restart: unless-stopped
+    # Chỉ mở trong mạng Tailscale và localhost, không mở ra mạng LAN/Internet.
+    ports:
+      - "127.0.0.1:8501:8501"
+      # Thêm "<địa chỉ Tailscale của máy>:8501:8501" nếu muốn mở trong mạng Tailscale.
+    # File tải lên tới 500 MB được Streamlit giữ trong RAM rồi pandas đọc lại: cần dư RAM.
+    mem_limit: 6g
+    environment:
+      # Link công khai qua Tailscale Funnel (cổng 8443). Đơn vị MB.
+      STREAMLIT_SERVER_MAX_UPLOAD_SIZE: "500"

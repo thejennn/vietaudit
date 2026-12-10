@@ -1,0 +1,655 @@
+customer_id,name,region
+1,Tailspin Toys (Head Office),Plains
+2,"Tailspin Toys (Sylvanite, MT)",Rocky Mountain
+3,"Tailspin Toys (Peeples Valley, AZ)",Southwest
+4,"Tailspin Toys (Medicine Lodge, KS)",Plains
+5,"Tailspin Toys (Gasport, NY)",Mideast
+6,"Tailspin Toys (Jessie, ND)",Plains
+7,"Tailspin Toys (Frankewing, TN)",Southeast
+8,"Tailspin Toys (Bow Mar, CO)",Rocky Mountain
+9,"Tailspin Toys (Netcong, NJ)",Mideast
+10,"Tailspin Toys (Wimbledon, ND)",Plains
+11,"Tailspin Toys (Devault, PA)",Mideast
+12,"Tailspin Toys (Biscay, MN)",Plains
+13,"Tailspin Toys (Stonefort, IL)",Great Lakes
+14,"Tailspin Toys (Long Meadow, MD)",Mideast
+15,"Tailspin Toys (Batson, TX)",Southwest
+16,"Tailspin Toys (Coney Island, MO)",Plains
+17,"Tailspin Toys (East Fultonham, OH)",Great Lakes
+18,"Tailspin Toys (Goffstown, NH)",New England
+19,"Tailspin Toys (Lemeta, AK)",Far West
+20,"Tailspin Toys (College Place, WA)",Far West
+21,"Tailspin Toys (Tresckow, PA)",Mideast
+22,"Tailspin Toys (Ward Ridge, FL)",Southeast
+23,"Tailspin Toys (Ikatan, AK)",Far West
+24,"Tailspin Toys (Dundarrach, NC)",Southeast
+25,"Tailspin Toys (Avenal, CA)",Far West
+26,"Tailspin Toys (Hedrick, IA)",Plains
+27,"Tailspin Toys (Bowlus, MN)",Plains
+28,"Tailspin Toys (North Ridge, NY)",Mideast
+29,"Tailspin Toys (Eulaton, AL)",Southeast
+30,"Tailspin Toys (Koontzville, WA)",Far West
+31,"Tailspin Toys (Lake Stevens, WA)",Far West
+32,"Tailspin Toys (Maypearl, TX)",Southwest
+33,"Tailspin Toys (Boyden Arbor, SC)",Southeast
+34,"Tailspin Toys (Dallardsville, TX)",Southwest
+35,"Tailspin Toys (Slanesville, WV)",Southeast
+36,"Tailspin Toys (Ekron, KY)",Southeast
+37,"Tailspin Toys (Kerby, OR)",Far West
+38,"Tailspin Toys (Airport Drive, MO)",Plains
+39,"Tailspin Toys (Diablock, KY)",Southeast
+40,"Tailspin Toys (Impact, TX)",Southwest
+41,"Tailspin Toys (Olivette, MO)",Plains
+42,"Tailspin Toys (Arietta, NY)",Mideast
+43,"Tailspin Toys (Upper Preston, WA)",Far West
+44,"Tailspin Toys (Amanda Park, WA)",Far West
+45,"Tailspin Toys (Severna Park, MD)",Mideast
+46,"Tailspin Toys (Jemison, AL)",Southeast
+47,"Tailspin Toys (Lake Hughes, CA)",Far West
+48,"Tailspin Toys (Trentwood, WA)",Far West
+49,"Tailspin Toys (Muir, MI)",Great Lakes
+50,"Tailspin Toys (Hambleton, WV)",Southeast
+51,"Tailspin Toys (Imlaystown, NJ)",Mideast
+52,"Tailspin Toys (Idria, CA)",Far West
+53,"Tailspin Toys (Nanafalia, AL)",Southeast
+54,"Tailspin Toys (Railroad, PA)",Mideast
+55,"Tailspin Toys (Gum Branch, GA)",Southeast
+56,"Tailspin Toys (Royal City, WA)",Far West
+57,"Tailspin Toys (Lakemore, OH)",Great Lakes
+58,"Tailspin Toys (Mappsburg, VA)",Southeast
+59,"Tailspin Toys (Edgartown, MA)",New England
+60,"Tailspin Toys (East Dailey, WV)",Southeast
+61,"Tailspin Toys (Fairfield Glade, TN)",Southeast
+62,"Tailspin Toys (Great Neck Estates, NY)",Mideast
+63,"Tailspin Toys (Stallion Springs, CA)",Far West
+64,"Tailspin Toys (Hodgdon, ME)",New England
+65,"Tailspin Toys (North Cowden, TX)",Southwest
+66,"Tailspin Toys (Madaket, MA)",New England
+67,"Tailspin Toys (Sentinel Butte, ND)",Plains
+68,"Tailspin Toys (Gardere, LA)",Southeast
+69,"Tailspin Toys (Lytle Creek, CA)",Far West
+70,"Tailspin Toys (New Baden, IL)",Great Lakes
+71,"Tailspin Toys (Good Hart, MI)",Great Lakes
+72,"Tailspin Toys (Cortaro, AZ)",Southwest
+73,"Tailspin Toys (Cokato, MN)",Plains
+74,"Tailspin Toys (Indios, PR)",External
+75,"Tailspin Toys (Windsor Locks, CT)",New England
+76,"Tailspin Toys (Yewed, OK)",Southwest
+77,"Tailspin Toys (Hahira, GA)",Southeast
+78,"Tailspin Toys (Sekiu, WA)",Far West
+79,"Tailspin Toys (Page City, KS)",Plains
+80,"Tailspin Toys (Valdese, NC)",Southeast
+81,"Tailspin Toys (Big Moose, NY)",Mideast
+82,"Tailspin Toys (La Cueva, NM)",Southwest
+83,"Tailspin Toys (Absecon, NJ)",Mideast
+84,"Tailspin Toys (Aceitunas, PR)",External
+85,"Tailspin Toys (Andrix, CO)",Rocky Mountain
+86,"Tailspin Toys (New Lexington, OH)",Great Lakes
+87,"Tailspin Toys (Sauquoit, NY)",Mideast
+88,"Tailspin Toys (Dracut, MA)",New England
+89,"Tailspin Toys (Victory Gardens, NJ)",Mideast
+90,"Tailspin Toys (Tolna, ND)",Plains
+91,"Tailspin Toys (Alstead, NH)",New England
+92,"Tailspin Toys (Sans Souci, SC)",Southeast
+93,"Tailspin Toys (Clewiston, FL)",Southeast
+94,"Tailspin Toys (Cheyenne Wells, CO)",Rocky Mountain
+95,"Tailspin Toys (Lavon, TX)",Southwest
+96,"Tailspin Toys (South La Paloma, TX)",Southwest
+97,"Tailspin Toys (Manchester Center, VT)",New England
+98,"Tailspin Toys (El Centro, CA)",Far West
+99,"Tailspin Toys (Guin, AL)",Southeast
+100,"Tailspin Toys (Tunnelhill, PA)",Mideast
+101,"Tailspin Toys (Cundiyo, NM)",Southwest
+102,"Tailspin Toys (Fieldbrook, CA)",Far West
+103,"Tailspin Toys (Kalvesta, KS)",Plains
+104,"Tailspin Toys (Wallagrass, ME)",New England
+105,"Tailspin Toys (Tomnolen, MS)",Southeast
+106,"Tailspin Toys (Tumacacori, AZ)",Southwest
+107,"Tailspin Toys (Glen Avon, CA)",Far West
+108,"Tailspin Toys (Bernie, MO)",Plains
+109,"Tailspin Toys (South Laguna, CA)",Far West
+110,"Tailspin Toys (North Crows Nest, IN)",Great Lakes
+111,"Tailspin Toys (Oriole Beach, FL)",Southeast
+112,"Tailspin Toys (Sallyards, KS)",Plains
+113,"Tailspin Toys (Dahlia, NM)",Southwest
+114,"Tailspin Toys (Cherry Grove Beach, SC)",Southeast
+115,"Tailspin Toys (Bethania, NC)",Southeast
+116,"Tailspin Toys (Rafael Capó, PR)",External
+117,"Tailspin Toys (Scofield, UT)",Rocky Mountain
+118,"Tailspin Toys (Vassalboro, ME)",New England
+119,"Tailspin Toys (Statenville, GA)",Southeast
+120,"Tailspin Toys (Bratenahl, OH)",Great Lakes
+121,"Tailspin Toys (Elrosa, MN)",Plains
+122,"Tailspin Toys (McClave, CO)",Rocky Mountain
+123,"Tailspin Toys (Roe Park, NY)",Mideast
+124,"Tailspin Toys (Hanoverton, OH)",Great Lakes
+125,"Tailspin Toys (Annamoriah, WV)",Southeast
+126,"Tailspin Toys (Francis Mills, NJ)",Mideast
+127,"Tailspin Toys (Point Roberts, WA)",Far West
+128,"Tailspin Toys (East Portal, CO)",Rocky Mountain
+129,"Tailspin Toys (Mineral Hills, MI)",Great Lakes
+130,"Tailspin Toys (Maple Shade, NJ)",Mideast
+131,"Tailspin Toys (Kwethluk, AK)",Far West
+132,"Tailspin Toys (Minidoka, ID)",Rocky Mountain
+133,"Tailspin Toys (Lake Erie Beach, NY)",Mideast
+134,"Tailspin Toys (Tavares, FL)",Southeast
+135,"Tailspin Toys (Terre du Lac, MO)",Plains
+136,"Tailspin Toys (Mount Montgomery, NV)",Far West
+137,"Tailspin Toys (Carbonville, UT)",Rocky Mountain
+138,"Tailspin Toys (Navassa, NC)",Southeast
+139,"Tailspin Toys (Hardeeville, SC)",Southeast
+140,"Tailspin Toys (Furley, KS)",Plains
+141,"Tailspin Toys (Arrow Rock, MO)",Plains
+142,"Tailspin Toys (King Cove, AK)",Far West
+143,"Tailspin Toys (Ashtabula, OH)",Great Lakes
+144,"Tailspin Toys (Larose, LA)",Southeast
+145,"Tailspin Toys (Manahawkin, NJ)",Mideast
+146,"Tailspin Toys (Belgreen, AL)",Southeast
+147,"Tailspin Toys (Fishtail, MT)",Rocky Mountain
+148,"Tailspin Toys (Baraboo, WI)",Great Lakes
+149,"Tailspin Toys (Inguadona, MN)",Plains
+150,"Tailspin Toys (Corfu, NY)",Mideast
+151,"Tailspin Toys (Antares, AZ)",Southwest
+152,"Tailspin Toys (Sun River, MT)",Rocky Mountain
+153,"Tailspin Toys (Marcell, MN)",Plains
+154,"Tailspin Toys (Eden Valley, MN)",Plains
+155,"Tailspin Toys (Arbor Vitae, WI)",Great Lakes
+156,"Tailspin Toys (Hollywood Park, TX)",Southwest
+157,"Tailspin Toys (Saks, AL)",Southeast
+158,"Tailspin Toys (Donner, LA)",Southeast
+159,"Tailspin Toys (Saint Louis Park, MN)",Plains
+160,"Tailspin Toys (Crary, ND)",Plains
+161,"Tailspin Toys (Aspen Park, CO)",Rocky Mountain
+162,"Tailspin Toys (Glen Park, NY)",Mideast
+163,"Tailspin Toys (Panaca, NV)",Far West
+164,"Tailspin Toys (Rothsville, PA)",Mideast
+165,"Tailspin Toys (Topstone, CT)",New England
+166,"Tailspin Toys (McCamey, TX)",Southwest
+167,"Tailspin Toys (Rockwall, TX)",Southwest
+168,"Tailspin Toys (Seagraves, TX)",Southwest
+169,"Tailspin Toys (Sinclair, WY)",Rocky Mountain
+170,"Tailspin Toys (Eastchester, NY)",Mideast
+171,"Tailspin Toys (Ortley Beach, NJ)",Mideast
+172,"Tailspin Toys (Madrone, NM)",Southwest
+173,"Tailspin Toys (Wappingers Falls, NY)",Mideast
+174,"Tailspin Toys (Astor Park, FL)",Southeast
+175,"Tailspin Toys (San Acacia, NM)",Southwest
+176,"Tailspin Toys (Malott, WA)",Far West
+177,"Tailspin Toys (Orrtanna, PA)",Mideast
+178,"Tailspin Toys (Armstrong Creek, WI)",Great Lakes
+179,"Tailspin Toys (Hiteman, IA)",Plains
+180,"Tailspin Toys (Caselton, NV)",Far West
+181,"Tailspin Toys (Heilwood, PA)",Mideast
+182,"Tailspin Toys (Hayes Center, NE)",Plains
+183,"Tailspin Toys (Tierra Verde, FL)",Southeast
+184,"Tailspin Toys (South Euclid, OH)",Great Lakes
+185,"Tailspin Toys (Vidrine, LA)",Southeast
+186,"Tailspin Toys (Placer, OR)",Far West
+187,"Tailspin Toys (Brown City, MI)",Great Lakes
+188,"Tailspin Toys (Premont, TX)",Southwest
+189,"Tailspin Toys (Wilkes-Barre, PA)",Mideast
+190,"Tailspin Toys (Teutopolis, IL)",Great Lakes
+191,"Tailspin Toys (Orchard Hill, GA)",Southeast
+192,"Tailspin Toys (Optimo, NM)",Southwest
+193,"Tailspin Toys (Knifley, KY)",Southeast
+194,"Tailspin Toys (Naples Park, FL)",Southeast
+195,"Tailspin Toys (Lesslie, SC)",Southeast
+196,"Tailspin Toys (Howells, NE)",Plains
+197,"Tailspin Toys (Magalia, CA)",Far West
+198,"Tailspin Toys (Buell, MO)",Plains
+199,"Tailspin Toys (Antonito, CO)",Rocky Mountain
+200,"Tailspin Toys (Tooele, UT)",Rocky Mountain
+201,"Tailspin Toys (Skyway, WA)",Far West
+401,Wingtip Toys (Head Office),Rocky Mountain
+402,"Wingtip Toys (Black Lick, PA)",Mideast
+403,"Wingtip Toys (Queen Valley, AZ)",Southwest
+404,"Wingtip Toys (Penns Creek, PA)",Mideast
+405,"Wingtip Toys (Bourbonnais, IL)",Great Lakes
+406,"Wingtip Toys (Tuscaloosa, AL)",Southeast
+407,"Wingtip Toys (Mooringsport, LA)",Southeast
+408,"Wingtip Toys (Rockwall, TX)",Southwest
+409,"Wingtip Toys (Orick, CA)",Far West
+410,"Wingtip Toys (Bernstein, TX)",Southwest
+411,"Wingtip Toys (Edmund, WI)",Great Lakes
+412,"Wingtip Toys (Bozeman Hot Springs, MT)",Rocky Mountain
+413,"Wingtip Toys (Truscott, TX)",Southwest
+414,"Wingtip Toys (Rose Tree, PA)",Mideast
+415,"Wingtip Toys (Leathersville, GA)",Southeast
+416,"Wingtip Toys (Necedah, WI)",Great Lakes
+417,"Wingtip Toys (Chetek, WI)",Great Lakes
+418,"Wingtip Toys (Yaak, MT)",Rocky Mountain
+419,"Wingtip Toys (Compass Lake, FL)",Southeast
+420,"Wingtip Toys (Herlong, CA)",Far West
+421,"Wingtip Toys (Highland Home, AL)",Southeast
+422,"Wingtip Toys (Naches, WA)",Far West
+423,"Wingtip Toys (Baldwin City, KS)",Plains
+424,"Wingtip Toys (Heartwell, NE)",Plains
+425,"Wingtip Toys (Bethel Acres, OK)",Southwest
+426,"Wingtip Toys (Willow Valley, AZ)",Southwest
+427,"Wingtip Toys (Athol Springs, NY)",Mideast
+428,"Wingtip Toys (Paw Paw Lake, MI)",Great Lakes
+429,"Wingtip Toys (Lilbourn, MO)",Plains
+430,"Wingtip Toys (Lost River, ID)",Rocky Mountain
+431,"Wingtip Toys (Rosa Sánchez, PR)",External
+432,"Wingtip Toys (Vamo, FL)",Southeast
+433,"Wingtip Toys (Balko, OK)",Southwest
+434,"Wingtip Toys (Lime Lake, NY)",Mideast
+435,"Wingtip Toys (Teutopolis, IL)",Great Lakes
+436,"Wingtip Toys (Gargatha, VA)",Southeast
+437,"Wingtip Toys (Cadogan, PA)",Mideast
+438,"Wingtip Toys (Lucasville, OH)",Great Lakes
+439,"Wingtip Toys (Cylon, WI)",Great Lakes
+440,"Wingtip Toys (Asher, OK)",Southwest
+441,"Wingtip Toys (Keosauqua, IA)",Plains
+442,"Wingtip Toys (Homer City, PA)",Mideast
+443,"Wingtip Toys (Berville, MI)",Great Lakes
+444,"Wingtip Toys (Tea, SD)",Plains
+445,"Wingtip Toys (Dacono, CO)",Rocky Mountain
+446,"Wingtip Toys (Saint Landry, LA)",Southeast
+447,"Wingtip Toys (Coin, IA)",Plains
+448,"Wingtip Toys (Salt Wells, NV)",Far West
+449,"Wingtip Toys (Delray, WV)",Southeast
+450,"Wingtip Toys (Mount Summit, IN)",Great Lakes
+451,"Wingtip Toys (Smoot, WY)",Rocky Mountain
+452,"Wingtip Toys (Lake Davis, CA)",Far West
+453,"Wingtip Toys (Stanardsville, VA)",Southeast
+454,"Wingtip Toys (Corcovado, PR)",External
+455,"Wingtip Toys (Taft Heights, CA)",Far West
+456,"Wingtip Toys (West Hempstead, NY)",Mideast
+457,"Wingtip Toys (Portales, NM)",Southwest
+458,"Wingtip Toys (Coker, AL)",Southeast
+459,"Wingtip Toys (Haydenville, OH)",Great Lakes
+460,"Wingtip Toys (Mayhill, NM)",Southwest
+461,"Wingtip Toys (Vair, TX)",Southwest
+462,"Wingtip Toys (Crossroads, NM)",Southwest
+463,"Wingtip Toys (Cowlington, OK)",Southwest
+464,"Wingtip Toys (Glen Ullin, ND)",Plains
+465,"Wingtip Toys (Oologah, OK)",Southwest
+466,"Wingtip Toys (Lytle, TX)",Southwest
+467,"Wingtip Toys (Mahaffey, PA)",Mideast
+468,"Wingtip Toys (Sunburg, MN)",Plains
+469,"Wingtip Toys (Johnetta, KY)",Southeast
+470,"Wingtip Toys (Universal City, TX)",Southwest
+471,"Wingtip Toys (Ridgemark, CA)",Far West
+472,"Wingtip Toys (San Jacinto, CA)",Far West
+473,"Wingtip Toys (Floriston, CA)",Far West
+474,"Wingtip Toys (Bokeelia, FL)",Southeast
+475,"Wingtip Toys (Cale, AR)",Southeast
+476,"Wingtip Toys (Karthaus, PA)",Mideast
+477,"Wingtip Toys (Glancy, MS)",Southeast
+478,"Wingtip Toys (Stoneboro, PA)",Mideast
+479,"Wingtip Toys (Mier, IN)",Great Lakes
+480,"Wingtip Toys (Wapinitia, OR)",Far West
+481,"Wingtip Toys (White Church, MO)",Plains
+482,"Wingtip Toys (Caton, NY)",Mideast
+483,"Wingtip Toys (Plum Branch, SC)",Southeast
+484,"Wingtip Toys (Mauldin, SC)",Southeast
+485,"Wingtip Toys (Bonner Springs, KS)",Plains
+486,"Wingtip Toys (Lowellville, OH)",Great Lakes
+487,"Wingtip Toys (Elverson, PA)",Mideast
+488,"Wingtip Toys (Isabela, PR)",External
+489,"Wingtip Toys (Sayner, WI)",Great Lakes
+490,"Wingtip Toys (Beals, ME)",New England
+491,"Wingtip Toys (Morton Grove, IL)",Great Lakes
+492,"Wingtip Toys (Birds, IL)",Great Lakes
+493,"Wingtip Toys (Federalsburg, MD)",Mideast
+494,"Wingtip Toys (Pikeview, CO)",Rocky Mountain
+495,"Wingtip Toys (Boalsburg, PA)",Mideast
+496,"Wingtip Toys (Port Hueneme, CA)",Far West
+497,"Wingtip Toys (Verdery, SC)",Southeast
+498,"Wingtip Toys (Obetz, OH)",Great Lakes
+499,"Wingtip Toys (East Fultonham, OH)",Great Lakes
+500,"Wingtip Toys (Obion, TN)",Southeast
+501,"Wingtip Toys (Cavendish, VT)",New England
+502,"Wingtip Toys (Miesville, MN)",Plains
+503,"Wingtip Toys (Valhalla, NC)",Southeast
+504,"Wingtip Toys (Cape Neddick, ME)",New England
+505,"Wingtip Toys (Silver Plume, CO)",Rocky Mountain
+506,"Wingtip Toys (North Beach Haven, NJ)",Mideast
+507,"Wingtip Toys (Downingtown, PA)",Mideast
+508,"Wingtip Toys (Branson West, MO)",Plains
+509,"Wingtip Toys (Bergen Park, CO)",Rocky Mountain
+510,"Wingtip Toys (Grabill, IN)",Great Lakes
+511,"Wingtip Toys (North Manitou, MI)",Great Lakes
+512,"Wingtip Toys (Philip, SD)",Plains
+513,"Wingtip Toys (Straughn, IN)",Great Lakes
+514,"Wingtip Toys (Gilford, NH)",New England
+515,"Wingtip Toys (Del Valle, TX)",Southwest
+516,"Wingtip Toys (Harkers Island, NC)",Southeast
+517,"Wingtip Toys (Licking, MO)",Plains
+518,"Wingtip Toys (Raton, NM)",Southwest
+519,"Wingtip Toys (Boynton, OK)",Southwest
+520,"Wingtip Toys (Frenchburg, KY)",Southeast
+521,"Wingtip Toys (Robertsdale, AL)",Southeast
+522,"Wingtip Toys (Dickerson, MD)",Mideast
+523,"Wingtip Toys (Bruceton Mills, WV)",Southeast
+524,"Wingtip Toys (Cloquet, MN)",Plains
+525,"Wingtip Toys (Claycomo, MO)",Plains
+526,"Wingtip Toys (Beekmantown, NY)",Mideast
+527,"Wingtip Toys (Islip Terrace, NY)",Mideast
+528,"Wingtip Toys (Rich Creek, VA)",Southeast
+529,"Wingtip Toys (Griswoldville, GA)",Southeast
+530,"Wingtip Toys (East Mountain, TX)",Southwest
+531,"Wingtip Toys (Omer, MI)",Great Lakes
+532,"Wingtip Toys (Waycross, GA)",Southeast
+533,"Wingtip Toys (Nichols Hills, OK)",Southwest
+534,"Wingtip Toys (Plaquemine, LA)",Southeast
+535,"Wingtip Toys (Triadelphia, WV)",Southeast
+536,"Wingtip Toys (Ferney, SD)",Plains
+537,"Wingtip Toys (Akhiok, AK)",Far West
+538,"Wingtip Toys (Deeson, MS)",Southeast
+539,"Wingtip Toys (Nuangola, PA)",Mideast
+540,"Wingtip Toys (Weld, ME)",New England
+541,"Wingtip Toys (Mickleton, NJ)",Mideast
+542,"Wingtip Toys (Schererville, IN)",Great Lakes
+543,"Wingtip Toys (Lexington Heights, MI)",Great Lakes
+544,"Wingtip Toys (Broomtown, AL)",Southeast
+545,"Wingtip Toys (Jamison, IA)",Plains
+546,"Wingtip Toys (Key Biscayne, FL)",Southeast
+547,"Wingtip Toys (Chaseley, ND)",Plains
+548,"Wingtip Toys (Indian Creek, IL)",Great Lakes
+549,"Wingtip Toys (Lake Ronkonkoma, NY)",Mideast
+550,"Wingtip Toys (Morrison Bluff, AR)",Southeast
+551,"Wingtip Toys (Huntingburg, IN)",Great Lakes
+552,"Wingtip Toys (Shay, PA)",Mideast
+553,"Wingtip Toys (Helotes, TX)",Southwest
+554,"Wingtip Toys (Hollandsburg, IN)",Great Lakes
+555,"Wingtip Toys (Liberty Grove, MD)",Mideast
+556,"Wingtip Toys (Morita, TX)",Southwest
+557,"Wingtip Toys (New Laguna, NM)",Southwest
+558,"Wingtip Toys (Bourneville, OH)",Great Lakes
+559,"Wingtip Toys (Mendoza, TX)",Southwest
+560,"Wingtip Toys (Palmas del Mar, PR)",External
+561,"Wingtip Toys (Marion Junction, AL)",Southeast
+562,"Wingtip Toys (Ware Shoals, SC)",Southeast
+563,"Wingtip Toys (Lostine, OR)",Far West
+564,"Wingtip Toys (Tilleda, WI)",Great Lakes
+565,"Wingtip Toys (Wapiti, WY)",Rocky Mountain
+566,"Wingtip Toys (Amado, AZ)",Southwest
+567,"Wingtip Toys (Jeromesville, OH)",Great Lakes
+568,"Wingtip Toys (Ovilla, TX)",Southwest
+569,"Wingtip Toys (West Frostproof, FL)",Southeast
+570,"Wingtip Toys (Flomaton, AL)",Southeast
+571,"Wingtip Toys (Pawlet, VT)",New England
+572,"Wingtip Toys (Trout Run, PA)",Mideast
+573,"Wingtip Toys (Marin City, CA)",Far West
+574,"Wingtip Toys (Molalla, OR)",Far West
+575,"Wingtip Toys (Trumansburg, NY)",Mideast
+576,"Wingtip Toys (Goodings Grove, IL)",Great Lakes
+577,"Wingtip Toys (Cherryplain, NY)",Mideast
+578,"Wingtip Toys (Bell Acres, PA)",Mideast
+579,"Wingtip Toys (Connoquenessing, PA)",Mideast
+580,"Wingtip Toys (Sarversville, PA)",Mideast
+581,"Wingtip Toys (Munich, ND)",Plains
+582,"Wingtip Toys (Montoya, NM)",Southwest
+583,"Wingtip Toys (Knights Landing, CA)",Far West
+584,"Wingtip Toys (Cache, OK)",Southwest
+585,"Wingtip Toys (Towaco, NJ)",Mideast
+586,"Wingtip Toys (Lynne, FL)",Southeast
+587,"Wingtip Toys (Plata, TX)",Southwest
+588,"Wingtip Toys (Oak Point, TX)",Southwest
+589,"Wingtip Toys (Alcester, SD)",Plains
+590,"Wingtip Toys (McAdenville, NC)",Southeast
+591,"Wingtip Toys (Idaho City, ID)",Rocky Mountain
+592,"Wingtip Toys (Dunkerton, IA)",Plains
+593,"Wingtip Toys (Cuyamungue, NM)",Southwest
+594,"Wingtip Toys (Marfa, TX)",Southwest
+595,"Wingtip Toys (Accomac, VA)",Southeast
+596,"Wingtip Toys (Cos Cob, CT)",New England
+597,"Wingtip Toys (Haycock, AK)",Far West
+598,"Wingtip Toys (Kapa'a, HI)",Far West
+599,"Wingtip Toys (Dickworsham, TX)",Southwest
+600,"Wingtip Toys (Caro, MI)",Great Lakes
+601,"Wingtip Toys (Ruthsburg, MD)",Mideast
+801,Eric Torres,Rocky Mountain
+802,Cosmina Vlad,Southwest
+803,Bala Dixit,Far West
+804,Aleksandrs Riekstins,Plains
+805,Ratan Poddar,Far West
+806,Shi Tu,Rocky Mountain
+807,Gunnar Lohmus,Mideast
+808,Jackson Kolios,Far West
+809,Madhu Dwivedi,New England
+810,Alena Kellnerova,Rocky Mountain
+811,Surendra Sahu,Southwest
+812,Celica Barajas,Southeast
+813,Shyam Poddar,Plains
+814,Johanna Hoornstra,Southwest
+815,Libuse Valentova,Southeast
+816,Harsha Huq,Plains
+817,Agrita Kanepa,Mideast
+818,Liia Orav,Southeast
+819,Santiago Vera,Southeast
+820,Knut Svensson,Mideast
+821,Kwanjai Saowaluk,External
+822,Suparna Bhattacharya,Plains
+823,Francisca Laureano,Plains
+824,Risto Valbe,Southeast
+825,Jayanta Thakur,Southeast
+826,Leila Carvalho,Great Lakes
+827,Crina Grasu,Plains
+828,Sercan Celik,Great Lakes
+829,Jack Walker,Plains
+830,Jana Fialova,Mideast
+831,Bhaavan Rai,Plains
+832,Aakriti Byrraju,Great Lakes
+833,Devraj Rao,Rocky Mountain
+834,Cong Hoa,Mideast
+835,Dominic Davignon,Far West
+836,Abel Spirlea,Plains
+837,Anil Sarkar,Mideast
+838,Pavel Bogdanov,New England
+839,Juan Morse,Southeast
+840,Rodrigo Figueiredo,Southeast
+841,Camille Authier,Southeast
+842,Biju Deb,Plains
+843,Marija Justina Pasek,Mideast
+844,Durdanah Abbasi,Mideast
+845,Emilie Hrdlickova,Southeast
+846,Malorie Bousquet,Far West
+847,Kristiina Ivanov,Plains
+848,Alvin Bollinger,Southeast
+849,Sabine Zalite,Southwest
+850,Daakshaayaani Sankaramanchi,Plains
+851,Ebru Erdogan,Southwest
+852,Bhagavaan Atluri,Southeast
+853,Caterina Pinto,Far West
+854,Daakshaayaani Kommineni,Southeast
+855,Anna Mazzanti,Plains
+856,Satish Mittal,Mideast
+857,Clarissa Manfrin,Southwest
+859,Shah Alizadeh,Southeast
+860,Marcela Lucescu,Great Lakes
+861,Amarasimha Vinjamuri,New England
+862,Lana Goransson,Mideast
+863,Jakub Lukes,Mideast
+864,Mikhail Degtyarev,Plains
+865,Bijoya Thakur,Southeast
+866,Jay Bhuiyan,Mideast
+867,Jasna Cerkez,Southeast
+868,Laura Sykorova,Plains
+869,Abel Tatarescu,Great Lakes
+870,In-Su Bae,Far West
+871,Darshana Madhunapantula,Mideast
+872,Katerina Hadrabova,Great Lakes
+873,Hana Hlouskova,Southwest
+874,Daniel Martensson,Southeast
+875,Philip Walker,Great Lakes
+876,Marie LeBatelier,Southwest
+877,Leyla Siavashi,Mideast
+878,Miriam House,Plains
+879,Jitka Necesana,Mideast
+880,Edmee Glissen,Rocky Mountain
+881,Magdalena Michnova,Far West
+882,Maryann Huddleston,Southeast
+883,Radha Barua,Southwest
+884,Anindya Ghatak,Great Lakes
+885,Chandrashekhar Dasgupta,Rocky Mountain
+886,Debbie Molina,Southeast
+887,Baran Jonsson,Far West
+888,Jai Lamble,Southeast
+889,Sointu Savonheimo,Plains
+890,Olya Izmaylov,Southwest
+891,Taneli Riutta,Southeast
+892,Bahaar Asef zade,Southeast
+893,Leyla Asef zade,Great Lakes
+894,Gabriela Hernandes,Southeast
+895,Geza Roman,Mideast
+896,Leonardo Folliero,New England
+897,Allan Mannik,Plains
+898,Gopalgobinda Sikdar,Rocky Mountain
+899,Chin-Sun Chang,Plains
+900,Lilli Sokk,Southeast
+901,Adrian Andreasson,Great Lakes
+902,Kamila Michnova,Southwest
+903,Bing Han,Southeast
+904,Olafs Rozitis,Plains
+905,Sara Huiting,Plains
+906,Ajitaab Pakalapati,Far West
+907,Eugen Agafitei,Southeast
+908,Sumati Bhat,Far West
+909,Dena Glissen,Plains
+910,Elina Kaleja,Southeast
+911,Liidia Lepp,Southeast
+912,Volkan senturk,Southeast
+913,Violetta KlanCisar,Southeast
+914,Chandana Shasthri,Southeast
+915,Ana Florea,Southwest
+916,Pinja Jantunen,Plains
+917,Pari Hosseini,Southwest
+918,Isidora Morales,Rocky Mountain
+919,Kertu Sokk,Mideast
+920,Gayatri Gajula,Mideast
+921,Victoria Lacusta,Mideast
+922,Sumati Chatterjee,Great Lakes
+923,Tai Bach,Great Lakes
+924,Eva Schulteisz,Southeast
+925,Can ozcan,Mideast
+926,Richard Friar,New England
+927,Matyas Sedlar,Southeast
+928,Arijit Bhuiyan,Mideast
+929,Vladimir Henzl,Far West
+930,Shantanu Huq,Southeast
+931,Nada Jovanovic,Mideast
+932,Nicolo Cattaneo,Mideast
+933,Joel Carrillo,Southwest
+934,Ivan Sepulveda,Plains
+935,Daevasree Samavedam,Mideast
+936,Ludmila Smidova,Southwest
+937,Manca Hrastovsek,Southeast
+938,Anna Gyarmathi,Southeast
+939,Ioana Florea,New England
+940,Lorin Astrom,Southwest
+941,Bishwa Chatterjee,Southeast
+942,Chaayaadaevi Sonti,Great Lakes
+943,Drazenka Jelic,Southeast
+944,Ida Celma,Plains
+945,Hoc Tran,New England
+946,David safranek,Mideast
+947,Svetlana Todorovic,Far West
+948,Richard Zahradnicek,Plains
+949,Seo-yun Paik,Southwest
+950,Emily Whittle,Great Lakes
+951,Eliza Persson,Far West
+952,Chuan Wattanasin,Great Lakes
+953,Linh Dao,Southeast
+954,Nasrin Omidzadeh,Southeast
+955,Raghu Sandhu,Mideast
+956,Nhung Thach,Southwest
+957,Hee-Young Suh,Far West
+958,Valentin Tirlea,Southwest
+959,Dhaatri Chavva,New England
+960,Edgar Jogi,Far West
+961,Rani Ganguly,Far West
+962,Bhagavati Vinjamuri,Plains
+963,Be Trang,Southwest
+964,Ingrida Zeltina,Southeast
+965,Phoung Cu,Rocky Mountain
+966,Sara Walkky,Rocky Mountain
+967,Meera Patel,Great Lakes
+968,Anca Gogean,Far West
+969,Staffan Persson,Plains
+970,Isidora Urias,Southeast
+971,Dhanishta Mokkapati,Far West
+972,Lakshmi Benipal,Far West
+973,Kumar Kamei,Southeast
+974,Emil Roman,Southwest
+975,Prabodh Nair,Plains
+976,Alinne Matos,Southeast
+977,Mauno Laurila,Great Lakes
+978,Baalaamjali Devulapalli,Southwest
+979,Melani Ravlen,Southwest
+980,Om Yadav,Great Lakes
+981,Mahmut ozbek,New England
+982,Yves Belisle,Southwest
+983,Sabine Alksne,Southeast
+984,Kamala Nishad,Mideast
+985,Roko Ilic,Great Lakes
+986,Neil Farrelly,Mideast
+987,Akhil Nadar,Southeast
+988,Maksims Krastins,Southeast
+989,Milinka Zujovic,Plains
+990,Andris Saulitis,Southwest
+991,Valter Viiding,Great Lakes
+992,Amarakumaar Gadiyaram,Rocky Mountain
+993,Gasper Havzija,Plains
+994,Libuse Kuchtova,Southwest
+995,Kumar Naicker,Great Lakes
+996,Laszlo Gardenier,Mideast
+997,Nada Ana Slosar,Southeast
+998,Mahavir Sonkar,Southwest
+999,Kristi Part,Far West
+1000,Krishnam Allu,Southwest
+1001,Dinh Mai,Southwest
+1002,Stefan Selezeanu,Mideast
+1003,Hue Ton,Southeast
+1004,Drishti Bose,Southeast
+1005,Bhadram Kamasamudram,New England
+1006,Taj Syme,Great Lakes
+1007,Irma Berzina,Far West
+1008,Vedrana Kovacevic,Southeast
+1009,Bhagavateeprasaad Malladi,Southeast
+1010,Serdar ozCelik,Southwest
+1011,Rajeev Sandhu,Far West
+1012,Urve Kasesalu,Plains
+1013,Annette  Hetu,Southwest
+1014,Narendra Tickoo,Southeast
+1015,Isa Hulsegge,Southeast
+1016,Aive Petrov,Plains
+1017,David Novacek ,Southeast
+1018,Nils Kaulins,Rocky Mountain
+1019,Dhanishta Pullela,Southeast
+1020,Hai Banh,Southeast
+1021,Fabrice Cloutier,Southeast
+1022,Nadir Seddigh,Far West
+1023,Farzana Habibi,Great Lakes
+1024,Arka Chatterjee,Rocky Mountain
+1025,Tuulikki Linna,Great Lakes
+1026,Daniella Cavalcante,Southwest
+1027,Serdar ozden,Plains
+1028,Emma Van Zant,Rocky Mountain
+1029,Veronika Necesana,Plains
+1030,Chompoo Atitarn,New England
+1031,Dipti Shah,Great Lakes
+1032,Som Mukherjee,Rocky Mountain
+1033,Cuneyt Arslan,Southwest
+1034,Aishwarya Dantuluri,Far West
+1035,Manjunatha Karnik,Southwest
+1036,Erik Malk,Rocky Mountain
+1037,David Jaramillo,Southeast
+1038,Damodara Trivedi,Southwest
+1039,Bhaamini Palagummi,Mideast
+1040,Damodar Shenoy,Southeast
+1041,Tomo Vidovic,New England
+1042,Nguyen Banh,Southeast
+1043,Raj Verma,New England
+1044,Hanita Nookala,Southeast
+1045,Matteo Cattaneo,Southeast
+1046,Christian Couet,Mideast
+1047,Ivana Hadrabova,New England
+1049,Amet Shergill,Rocky Mountain
+1051,Sylvie Laramee,External
+1052,Ian Olofsson,New England
+1053,Luis Saucedo,Southwest
+1054,Emma Salpa,Southeast
+1055,Adriana Pena,Southeast

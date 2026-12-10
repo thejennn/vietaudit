@@ -1,0 +1,2 @@
+# Dockerfile và script triển khai chạy trên Linux: luôn giữ đuôi dòng LF.
+deploy/** text eol=lf

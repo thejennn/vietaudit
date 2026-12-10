@@ -1,0 +1,76 @@
+{
+ "name": "VietRevAudit",
+ "version": "3.0",
+ "scale": "S",
+ "seed": 2028,
+ "error_rate": 0.03,
+ "years": [
+  2024,
+  2025
+ ],
+ "companies": [
+  {
+   "company": "C01",
+   "industry": "fuel",
+   "size": 1.8,
+   "role": "in"
+  },
+  {
+   "company": "C02",
+   "industry": "distribution",
+   "size": 1.0,
+   "role": "in"
+  },
+  {
+   "company": "C03",
+   "industry": "manufacturing",
+   "size": 0.6,
+   "role": "in"
+  },
+  {
+   "company": "C04",
+   "industry": "construction",
+   "size": 0.5,
+   "role": "in"
+  },
+  {
+   "company": "C05",
+   "industry": "distribution",
+   "size": 0.8,
+   "role": "ood_company"
+  },
+  {
+   "company": "C06",
+   "industry": "pharma",
+   "size": 0.8,
+   "role": "ood_industry"
+  }
+ ],
+ "profile": "c01_fuel.json (thống kê tổng hợp có nhiễu Laplace)",
+ "counts": {
+  "customers": 824,
+  "invoices": 36503,
+  "lines": 55989,
+  "deliveries": 32736,
+  "ledger": 73086,
+  "payments": 32805,
+  "companies": 6,
+  "doc_tamper": 60,
+  "ground_truth": 36503
+ },
+ "n_errors": 762,
+ "errors_by_code": {
+  "ACC-01": 60,
+  "ACC-02": 60,
+  "ACC-03": 54,
+  "CLS-01": 60,
+  "CUT-01": 60,
+  "CUT-02": 60,
+  "DOC-01": 60,
+  "DUP-01": 60,
+  "EXI-01": 60,
+  "EXI-02": 108,
+  "REL-01": 60,
+  "ROT-01": 60
+ }
+}

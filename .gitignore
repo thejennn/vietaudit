@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+results/
+# Real or confidential data is never stored in this repository.
+data/raw/
+data/real/
+data/processed/
+data/ocr500/
+data/docai_*/
+data/wwi/
+data/vietrevaudit_v3_M*/
+recieptanotation/
+/*.xlsx
+/*.rar
+/*.pdf

@@ -1,0 +1,15 @@
+{
+  "model_version": "risk-v1.0",
+  "fit_split": "train",
+  "intercept": -5.060757,
+  "weights": {
+    "rule_exi": 6.88548,
+    "rule_cut": 7.566346,
+    "rule_dup": 7.040275,
+    "materiality": 0.193489,
+    "evidence_gap": 3.2102,
+    "timing": 0.832766,
+    "anomaly": 1.388134
+  },
+  "note": "Hệ số logistic trên tín hiệu [0,1]. Fit trên train, không dùng nhãn val/test/yearend."
+}

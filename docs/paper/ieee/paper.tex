@@ -1,0 +1,365 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% IEEE conference template (IEEEtran). Fonts, margins and sizes are set by the class.
+% Vietnamese names with diacritics need XeLaTeX or LuaLaTeX: TeX Gyre Termes, a Times clone
+% that covers Vietnamese, is then used as the text font. With pdfLaTeX, write names without diacritics.
+\usepackage{iftex}
+\ifPDFTeX\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{textcomp}
+\usepackage{xcolor}
+% Placeholders the authors must fill in (printed in red so they cannot be missed).
+\newcommand{\tofill}[1]{\textcolor{red}{[TO FILL: #1]}}
+
+\begin{document}
+
+\title{VietRevAudit: A Multi-Source Benchmark and End-to-End Pipeline for AI-Assisted Revenue Audit, with Quantum Optimization of Audit Sampling}
+
+\author{\IEEEauthorblockN{Vu The Dien}
+\IEEEauthorblockA{FPT University\\
+Hanoi, Vietnam\\
+vuthedien17@gmail.com}
+\and
+\IEEEauthorblockN{Bui Nhat Quyet}
+\IEEEauthorblockA{Hanoi University of Science and Technology\\
+Hanoi, Vietnam\\
+quyets2005@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+Auditing standards presume a risk of fraud in revenue recognition, yet we found no public data that link a sale's e-invoice, delivery evidence, ledger posting and payment. We present VietRevAudit, a benchmark of six synthetic companies in five industries over two years under Vietnamese e-invoicing rules, with 36,515 invoices at scale S and 366,021 at scale M. The generator is calibrated to noise-perturbed aggregate statistics of a real distributor's sales register, and no real record is released. Twelve misstatement types, mapped to audit assertions at three difficulty levels, are injected together with six kinds of legitimate but suspicious transactions. We define three tasks: document--e-invoice consistency, misstatement detection and constrained audit sampling. Detection depends mainly on the evidence available: at a 3\% review budget, gradient-boosted recall rises from 0.10 with ledger-only features to 0.88 with all sources. We also present an end-to-end audit pipeline (Vietnamese OCR, document-to-ledger matching, risk scoring and constrained sample selection) and run it on the real register. Finally, we cast audit sampling as a QUBO and solve it with the quantum approximate optimization algorithm on classical simulators of up to 27 qubits. Exact and greedy solvers were optimal or nearly so and far faster, and QAOA performed comparably to uniform random sampling with the same number of shots. The results locate the value of AI in audit in evidence and risk scoring and give reproducible baselines for future quantum methods.
+\end{abstract}
+
+\begin{IEEEkeywords}
+financial audit, AI in finance, revenue recognition, benchmark dataset, synthetic data, e-invoice, anomaly detection, audit sampling, QUBO, QAOA
+\end{IEEEkeywords}
+
+\section{Introduction}
+Auditors test revenue by selecting transactions and tracing each to its supporting evidence. Revenue drives reported profit and tax, and ISA~240 directs auditors to presume, unless rebutted, a risk of fraud in revenue recognition~\cite{isa240}. Because reviewer time is the scarce resource, the practical question is which few transactions an auditor should examine, and with what evidence. AI can rank transactions, read documents and select samples, but research on this is held back by data. Real ledgers are confidential. Public synthetic financial datasets such as PaySim~\cite{paysim}, the Bank Account Fraud suite~\cite{baf}, AMLworld~\cite{amlworld} and TabFormer~\cite{tabformer} model transactions or applications without source documents, and accounting anomaly studies work on journal entries alone~\cite{schreyer}. Document-understanding datasets provide field annotations but, as far as we could find, no ledger to reconcile against~\cite{docile,cord,sroie,mcocr}. Revenue misstatement, however, is often revealed by \emph{disagreement between sources}: an invoice dated in December whose delivery is confirmed in January is wrong only because two records disagree. Our literature search was not exhaustive, so we report this as a gap we observed rather than a proof of absence.
+
+Vietnam makes the gap concrete. Under Decree~123/2020/ND-CP~\cite{decree123}, amended by Decree~70/2025/ND-CP~\cite{decree70}, every sale produces a structured e-invoice, so an auditor can compare an authoritative machine-readable invoice with delivery paperwork, the revenue ledger and later payments.
+
+This paper reports one study with five contributions:
+\begin{enumerate}
+\item \textbf{The VietRevAudit dataset:} linked e-invoices, delivery and return notes, ledger, payments and customer master data, with 12 assertion-mapped misstatement types at three levels, hard negatives, and splits by year and by company (Section~\ref{sec:data}).
+\item \textbf{Calibration and a fidelity audit:} a procedure that uses only perturbed aggregates of a real register, and a fidelity audit at equal sample size that separates calibration targets from held-out checks (Section~\ref{sec:fidelity}).
+\item \textbf{Tasks, baselines and diagnostics:} three tasks with rule, unsupervised and supervised baselines, evidence ablations, a low-prevalence setting and a shortcut analysis (Sections~\ref{sec:tasks} and~\ref{sec:results}).
+\item \textbf{An end-to-end audit pipeline:} OCR, matching, rules, learned risk scores and constrained sampling, evaluated on a development benchmark and on VietRevAudit, and run on the real register (Section~\ref{sec:pipeline}).
+\item \textbf{Quantum optimization of audit sampling:} a QUBO formulation, a GPU statevector simulator for QAOA up to 27 qubits, and a comparison with exact, greedy and random-sampling baselines (Section~\ref{sec:quantum}).
+\end{enumerate}
+The main findings are that evidence, more than the learner, sets detection quality; that the sampling optimizer matters little once audit constraints are satisfied; and that QAOA, at the sizes we could simulate, did not improve on classical solvers.
+
+\section{Background and Related Work}
+\textbf{Audit context.} Following ISA~315 (Revised 2019)~\cite{isa315}, the assertions for classes of transactions include occurrence, completeness, accuracy, cut-off, classification and presentation; every injected error is labelled with the assertion it violates. ISA~530~\cite{isa530} governs audit sampling, and monetary-unit sampling, which selects items with probability proportional to value, is a common statistical method. The chart of accounts follows Circular~200/2014/TT-BTC~\cite{circ200}, which applies to the 2024--2025 periods we simulate (it is replaced by Circular~99/2025/TT-BTC from 2026~\cite{circ99}): 511 revenue, 521 revenue deductions, 711 other income, 3331 output VAT and 131 receivables.
+
+\textbf{Synthetic financial data.} PaySim~\cite{paysim} simulates mobile-money transfers from the statistics of a real service. The Bank Account Fraud suite~\cite{baf} releases privacy-preserving synthetic versions of a real account-application dataset with controlled biases, AMLworld~\cite{amlworld} simulates money laundering in a multi-agent world, and TabFormer~\cite{tabformer} releases synthetic card transactions. Schreyer et al.~\cite{schreyer} detect anomalous journal entries with deep autoencoders. VietRevAudit differs in linking each sale across documents, ledger and payments, and in labelling misstatements by audit assertion. Retail transaction logs such as Online Retail~II~\cite{onlineretail} are public but carry no audit labels.
+
+\textbf{Document understanding.} DocILE~\cite{docile} provides about 6.7\,k annotated business documents for key-information localization and line-item recognition. CORD~\cite{cord} and SROIE~\cite{sroie} cover receipts, and the MC-OCR challenge~\cite{mcocr} released Vietnamese receipts captured with mobile phones. None links documents to ledger postings. Our pipeline uses Tesseract~\cite{tesseract} and compares it with PaddleOCR~\cite{ppocr}.
+
+\textbf{Synthetic data evaluation.} Tabular generators such as CTGAN~\cite{ctgan} are commonly judged by classifier two-sample tests (C2ST)~\cite{c2st}, marginal divergences and the distance to the closest real record. We use all three, a Laplace mechanism~\cite{dwork} for the released statistics, and a datasheet~\cite{gebru}.
+
+\textbf{Quantum optimization in finance.} Combinatorial problems can be written as quadratic unconstrained binary optimization (QUBO) or Ising problems~\cite{lucas}. The quantum approximate optimization algorithm (QAOA)~\cite{qaoa} alternates $p$ layers of a cost unitary and a mixing unitary whose angles are tuned by a classical optimizer; constraint-preserving mixers~\cite{hadfield} and warm starts~\cite{egger} are known refinements. Portfolio and other financial optimization problems are prominent proposed applications~\cite{herman}; to our knowledge, audit sampling has not been studied in this setting. We compare QAOA with an exact constraint-programming solver, CP-SAT~\cite{cpsat}.
+
+\section{The VietRevAudit Dataset}\label{sec:data}
+\subsection{Companies and Tables}
+C01 (fuel distribution, calibrated), C02 (distribution), C03 (manufacturing) and C04 (construction) are in-distribution; C05 (distribution, a new company) and C06 (pharmacy, a new industry) are held out. The tables are \texttt{invoices} (series, number, buyer, tax code, amounts), \texttt{lines} (product, quantity, price, VAT rate), \texttt{deliveries} (outbound and return notes with confirmation dates), \texttt{ledger}, \texttt{payments}, \texttt{customers} (tax code with a valid check digit, creation date, related-party flag), and the labels \texttt{ground\_truth} and \texttt{doc\_tamper}. Retail invoices have no delivery note, as in the real register. About 14\% of the calibrated company's invoices are legitimate credit notes, and the standard 10\% VAT rate coexists with the reduced 8\% rate in roughly equal shares, as in the real register. Invoices can be rendered as PDF images in three layouts for the document task.
+
+\subsection{Error Taxonomy and Hard Negatives}
+Table~\ref{tab:tax} lists the 12 types with the assertion tested and the evidence that reveals them. Each type has three levels: L1 is visible with one comparison; L2 is partly masked (a small deviation, adjacent dates, missing references); L3 is disguised (a credit note split in two, a partial payment to look legitimate, a one-letter change in a buyer name). Six kinds of hard negatives look like errors but are correct: a year-end sale that was delivered, a small documented price adjustment, an asset disposal correctly posted to account 711, a related-party sale at a fair price, a large new customer that pays, and a repeat order with identical lines about a month later. Each targets a shortcut a detector could take, such as treating every December sale, new customer or related party as suspicious. All 12 types overstate or misclassify revenue; completeness (unrecorded sales) is not covered in this release.
+
+\begin{table}[t]
+\caption{Error Taxonomy, Assertion Tested and Evidence Needed}\label{tab:tax}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{3.0cm}p{1.75cm}p{1.6cm}@{}}
+\toprule
+Code & Misstatement & Assertion & Evidence \\
+\midrule
+CUT-01 & Revenue before delivery & Cut-off & e-inv., delivery \\
+CUT-02 & Year-end fictitious sale, reversed later & Cut-off; occurrence & e-inv., ledger, next period \\
+EXI-01 & Invoice without delivery & Occurrence & e-inv., delivery \\
+EXI-02 & Fictitious customer & Occurrence & master, payments \\
+DUP-01 & Duplicate recognition & Occurrence & e-inv., ledger \\
+ACC-01 & Ledger differs from invoice & Accuracy & e-inv., ledger \\
+ACC-02 & Wrong quantity or unit price & Accuracy & e-inv. \\
+ACC-03 & Wrong VAT rate or amount & Accuracy & e-inv. \\
+CLS-01 & Wrong revenue account & Classification & e-inv., ledger \\
+REL-01 & Related-party sale at abnormal price & Accuracy; presentation & e-inv., master \\
+DOC-01 & Document altered after issue & Occurrence; accuracy & image, e-inv. \\
+ROT-01 & Period-end stuffing, then returns & Cut-off; occurrence & e-inv., delivery, next period \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Splits and Statistics}
+The \texttt{train} and \texttt{val} splits hold the 2024 invoices of C01--C04, \texttt{test\_temporal} holds their 2025 invoices, and \texttt{test\_company} holds C05 and C06 in both years. Invoice numbers are renumbered by date within each series and identifiers are shuffled, so generation order carries no label information. Table~\ref{tab:stats} gives the size of each split. Errors are spread evenly over types and levels (about 60 per type at scale S and 702 at scale M; EXI-02 has about twice as many because each fictitious customer issues several invoices), and prevalence is 2.0--2.6\%. The generator also supports a larger scale, L, which we do not evaluate.
+
+\begin{table}[t]
+\caption{Split Sizes: Invoices, Injected Errors (Prevalence, \%) and Hard Negatives (HN)}\label{tab:stats}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Scale S} & \multicolumn{3}{c}{Scale M} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Split & Inv. & Err. (\%) & HN & Inv. & Err. (\%) & HN \\
+\midrule
+train & 11,045 & 236 (2.1) & 121 & 110,400 & 2,663 (2.4) & 1,274 \\
+val & 1,910 & 40 (2.1) & 26 & 19,580 & 502 (2.6) & 233 \\
+test\_temporal & 13,292 & 270 (2.0) & 147 & 133,087 & 3,205 (2.4) & 1,447 \\
+test\_company & 10,268 & 227 (2.2) & 129 & 102,954 & 2,696 (2.6) & 1,299 \\
+\midrule
+Total & 36,515 & 773 (2.1) & 423 & 366,021 & 9,066 (2.5) & 4,253 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Calibration, Privacy and Fidelity}\label{sec:fidelity}
+\subsection{What Is Calibrated and What Is Designed}
+From a real 2025 sales register of a fuel distributor (5,367 invoices, 205 named customers) we release 18 noise-perturbed statistics: histograms of log-amount for named buyers, retail sales, credit notes and payments; month, weekday and invoices-per-customer histograms; the shares of retail, credit-note and zero-amount invoices; the revenue share of the top 5, 10 and 20\% of customers; the shares of amounts rounded to 1\,k, 10\,k and 100\,k VND; and two ledger shares. Each histogram bin and rate receives Laplace noise~\cite{dwork} with $\epsilon=1$, and bins with fewer than ten records are dropped. Six further summaries are only rounded: the VAT-rate shares, the first-digit (Benford) shares, payments per customer, lines per invoice, and approximate invoice and customer counts. This is \emph{not} a formal differential-privacy guarantee, because the budget is per statistic, thresholding uses raw counts, and some values are not noised. No real record is released.
+
+The generator uses these statistics for C01's amount distributions, calendar, retail and credit-note shares, VAT mix, rounding and customer concentration; customer revenue weights are log-normal with $\sigma$ fitted to the released concentration. Everything that links sources is \emph{designed} by the authors, because the real register has no delivery notes and no labels: delivery and confirmation lags, payment terms and delays, the ledger posting structure, credit-note timing, product catalogues, the other four industries, and all error and hard-negative injectors. Fidelity is therefore measured only for the invoice-level behaviour of C01.
+
+\subsection{Fidelity Audit}
+Table~\ref{tab:fid} compares C01 (2025) with the real register. So that sample size does not favour either side, the real-versus-real reference and the real-versus-C01 comparison both use 2,683 records per side, repeated over 20 random splits. JSD is the Jensen--Shannon divergence in bits (squared distance form), and Benford MAD is the mean absolute difference between two first-digit distributions. C2ST AUC is the five-fold AUC of a classifier separating real from synthetic records using record-level features (log-amount, sign, month, weekday, day of month, retail flag, VAT ratio); 0.5 is ideal. Bench-v2, the development benchmark of Section~\ref{sec:pipeline}, and a naive generator (log-uniform amounts, uniform dates) are shown for scale.
+
+\begin{table}[t]
+\caption{Fidelity to the Real Register. Divergences $\times 10^3$, Mean $\pm$ SD Over 20 Equal-Size Splits; $^\dagger$Calibration Target}\label{tab:fid}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Metric & Real--real & Real--C01 & Bench-v2$^\ast$ & Naive$^\ast$ \\
+\midrule
+JSD amount$^\dagger$ & 10.6$\pm$1.5 & 13.9$\pm$1.5 & 602 & 274 \\
+JSD month$^\dagger$ & 1.6$\pm$0.6 & 1.1$\pm$0.4 & 7.6 & 5.9 \\
+JSD weekday$^\dagger$ & 0.9$\pm$0.6 & 1.1$\pm$0.5 & 52.5 & 4.9 \\
+Top-10\% share diff.$^\dagger$ & 37$\pm$27 & 112$\pm$54 & 590 & 643 \\
+Benford MAD & 6.3$\pm$1.4 & 12.4$\pm$1.5 & 51 & 63 \\
+C2ST AUC, logistic$^\ast$ & 0.51 & 0.50 & 1.00 & 0.94 \\
+C2ST AUC, LightGBM$^\ast$ & 0.50 & 0.84 & 1.00 & 0.97 \\
+\bottomrule
+\multicolumn{5}{@{}l@{}}{\scriptsize $^\ast$Single comparison on the full sets; real--real uses two random halves.}
+\end{tabular}
+\end{table}
+
+The calibration targets are matched within, or close to, the real-versus-real noise: month and weekday shares are indistinguishable, and the amount distribution is close (JSD 13.9 versus 10.6 $\times10^{-3}$). The checks that were not targets are less favourable. The first-digit distribution deviates about twice as much as real halves do. Customer concentration remains too low even though it is a target. A gradient-boosted discriminator separates the sets (AUC 0.84) while a linear one cannot (0.50), and single-field discriminators show that the amount carries this signal (AUC 0.69) while every other field is near chance (0.49--0.52). With an added per-customer frequency feature the gradient-boosted discriminator separates the sets almost perfectly (AUC 0.9999; logistic 0.68). The median distance from a synthetic record to its nearest real record is 0.89 standardized units, against 0.36 for a held-out real record, and no synthetic record is an exact copy; this supports the absence of memorization but not fidelity, because the naive generator scores 0.87.
+
+\section{Tasks and Protocols}\label{sec:tasks}
+\subsection{T1: Document--E-Invoice Consistency}
+For 150 untouched and 60 tampered invoices (scale S), the invoice is rendered as a PDF in one of three layouts, scan-style noise is added at three levels, and the OCR extractor of Section~\ref{sec:pipeline} reads the invoice number, date, buyer name and amount. A document is flagged if any read field differs from the e-invoice; names are compared with a fuzzy-ratio threshold of 0.9.
+
+\subsection{T2: Misstatement Detection}
+Every invoice is scored and the auditor reviews the top $B=3\%$. We report recall@3\%, precision@3\%, the area under the precision--recall curve (AUPRC), recall by type and level, and the share of hard negatives flagged. The baselines are a hand-written rule set of 10 rules; Isolation Forest~\cite{iforest} (300 trees, unsupervised); LightGBM~\cite{lightgbm} (up to 2,000 trees, learning rate 0.03, 31 leaves, class-weighted, early stopping on \texttt{val} AUPRC); logistic regression on standardized features; and a random forest (300 trees, class-balanced). Features are grouped by evidence source: \emph{ledger} (posting counts and spread, invoice references, account 711) together with \emph{ledger--invoice} comparisons (posted-to-invoiced ratio and deviation, posting lag); \emph{e-invoice}; \emph{delivery documents}; \emph{post-period} data (later credit notes and returns); and \emph{master} data (customer age, tax-code validity, related-party flag, payment history). The rule set was written after the injectors were designed, so its score is an optimistic bound rather than the power of rules in practice. We use three generator seeds at scale S and one at scale M.
+
+\subsection{T3: Constrained Audit Sampling}\label{sec:t3}
+Given $n$ candidate transactions with risk scores $r_i\in[0,1]$, choose $x\in\{0,1\}^n$ to solve
+\begin{equation}
+\begin{aligned}
+\max_x\ & \textstyle\sum_i r_i x_i \\
+\text{s.t.}\ & \textstyle\sum_i x_i = K,\quad \sum_{i\in I_c} x_i \le m\ \ \forall c,\quad \sum_{i\in I_t} x_i \ge 1\ \ \forall t,
+\end{aligned}
+\label{eq:samp}
+\end{equation}
+where $I_c$ is the set of candidates of customer $c$ and $I_t$ that of month $t$. The per-customer cap ($m=2$) spreads the sample across counterparties, and the month constraint, applied when $K$ is at least the number of months, covers every period, as an auditor would for cut-off. Scores are percentile ranks of a detector's output; labels are used only for evaluation. The selectors are the exact optimum from CP-SAT~\cite{cpsat}, an integer linear program (ILP); a greedy heuristic that first covers each month with its highest-risk eligible candidate and then fills by risk; plain top-$K$, which ignores the constraints; random selection; and value-weighted selection drawn with the Efraimidis--Spirakis method~\cite{wrs} and repaired to satisfy the constraints, which approximates monetary-unit sampling but is not a full ISA~530 procedure. The population is 70\% of the positive-amount, non-retail 2025 invoices of C01--C04 at scale S (7,830 candidates with 182--199 errors), drawn with five seeds. The metrics are feasibility, optimality gap $(\text{ILP}-\text{method})/\text{ILP}$, errors found, the share of total misstatement value captured, and run time.
+
+\section{Benchmark Results}\label{sec:results}
+\subsection{T2: Evidence Sets Detection Quality}
+Fig.~\ref{fig:abl} shows recall@3\% as evidence sources are added cumulatively, and Table~\ref{tab:t2} reports models given a single source group, all groups, or all groups but one.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_ablation.pdf}
+\caption{T2 recall@3\% as evidence sources are added cumulatively. *The first step contains ledger and ledger--invoice features.}\label{fig:abl}
+\end{figure}
+
+\begin{table}[t]
+\caption{T2: Recall@3\% (R) and AUPRC (A). Scale S: Mean $\pm$ Sample SD Over Three Seeds; Scale M: One Run}\label{tab:t2}
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{S, R} & \multicolumn{2}{c}{M, R} & \multicolumn{2}{c}{M, A} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & Year & Co. & Year & Co. & Year & Co. \\
+\midrule
+Rules (optimistic) & .88$\pm$.01 & .89$\pm$.00 & .87 & .87 & .64 & .65 \\
+Isolation Forest & .14$\pm$.01 & .15$\pm$.01 & .12 & .12 & .06 & .10 \\
+LightGBM, ledger only & .10$\pm$.02 & .09$\pm$.00 & .10 & .09 & .09 & .09 \\
+LightGBM, all & .83$\pm$.04 & .74$\pm$.05 & .88 & .87 & .82 & .72 \\
+\ \ $-$ledger & .48$\pm$.10 & .16$\pm$.21 & .75 & .75 & .68 & .69 \\
+\ \ $-$e-invoice & .52$\pm$.05 & .51$\pm$.07 & .62 & .65 & .46 & .47 \\
+\ \ $-$delivery & .56$\pm$.10 & .54$\pm$.11 & .72 & .72 & .68 & .69 \\
+\ \ $-$post-period & .80$\pm$.04 & .70$\pm$.07 & .87 & .86 & .81 & .82 \\
+\ \ $-$master & .58$\pm$.04 & .25$\pm$.19 & .74 & .74 & .70 & .71 \\
+Logistic regr., all & .78$\pm$.02 & .76$\pm$.02 & .77 & .77 & .76 & .78 \\
+Random forest, all & .89$\pm$.03 & .89$\pm$.02 & .91 & .92 & .92 & .92 \\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\scriptsize Year: \texttt{test\_temporal}; Co.: \texttt{test\_company}. ``Ledger only'' excludes}\\
+\multicolumn{7}{@{}l@{}}{\scriptsize ledger--invoice comparisons; ``$-$ledger'' removes both.}
+\end{tabular}
+\end{table}
+
+\emph{Evidence matters more than the learner.} With ledger-only features LightGBM reaches recall 0.10 at both scales; with all sources it reaches 0.83 at scale S and 0.88 at scale M (95\% binomial interval $\pm$0.011). Given all sources, the three learners reach 0.77--0.91 at scale M. At scale M, removing the e-invoice group costs the most (recall 0.62 and 0.65), followed by delivery documents, master data and the ledger group (0.72--0.75), while removing post-period data costs almost nothing. Per-type recall follows the evidence column of Table~\ref{tab:tax}: at scale M, fictitious customers (EXI-02) are caught almost only once master data are added (0.99, against at most 0.18 without), and revenue before delivery (CUT-01) rises from 0.28 to 0.96 once delivery documents are added.
+
+\emph{Robustness to unseen companies depends on training size.} At scale S, models missing a source group collapse on \texttt{test\_company} with high seed variance (for example, with ledger and e-invoice features only, the three seeds give 0.40, 0.08 and 0.10), whereas at scale M, with ten times more training data, recall transfers to unseen companies almost without loss for every configuration. Conclusions about transfer drawn from small samples can therefore mislead.
+
+\emph{Headroom and difficulty.} The full LightGBM model at scale M flags 34\% (next year) and 20\% (new companies) of hard negatives within the review budget, and document tampering (DOC-01) is invisible in tabular sources (recall 0.008). When test errors are subsampled to a prevalence of 0.5\%, the full model at scale M keeps recall 0.85 at a 1\% budget, but its precision is 0.43 and its AUPRC falls to 0.59 (next year) and 0.40 (new companies), against 0.31 for the rule set; at scale S the corresponding AUPRC is 0.77 and 0.65 (three seeds). Ranking quality under realistic prevalence, rather than recall at a generous budget, therefore separates methods. The shortcut analysis shows where difficulty lies. For six of the 12 types, a single cross-source feature separates errors from clean invoices almost perfectly once its source is present (single-feature AUROC of at least 0.97 for ACC-01, CUT-01, CUT-02, EXI-02, REL-01 and ROT-01 at scale M), whereas ACC-02, ACC-03, CLS-01, DUP-01 and EXI-01 reach only 0.75--0.86 and DOC-01 0.58. Difficulty is thus concentrated in access to evidence. Levels do not separate difficulty for the full model (recall 0.89, 0.85 and 0.88 for L1--L3 at scale M), which we regard as a limitation of the level design.
+
+\subsection{T1: Document--E-Invoice Consistency}
+Table~\ref{tab:t1} shows field accuracy on untouched documents and tamper recall.
+
+\begin{table}[t]
+\caption{T1: Field Accuracy (Invoice No./Date/Name/Amount) on 150 Untouched Invoices, Tamper Recall on 60 Tampered Ones, and False-Alarm Rate}\label{tab:t1}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Noise & Field accuracy & Recall L1/L2/L3 & False alarm \\
+\midrule
+Clean & 1.00/1.00/1.00/.99 & 1.00/1.00/0.00 & .007 \\
+Medium & 1.00/.99/.99/1.00 & 1.00/1.00/0.00 & .013 \\
+Heavy & .95/.99/1.00/.99 & 1.00/1.00/0.00 & .000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Altered amounts (L1) and dates (L2) are always caught, with 0--2 false alarms per 150 documents (at most 1.3\%; 95\% upper bound 4.7\%). The L3 tampering, a one-letter change in a buyer name, is never caught, because the 0.9 fuzzy threshold tolerates exactly this change; a stricter threshold would trade against false alarms from OCR noise, which we leave to future work. Overall tamper recall is therefore 0.67. Under heavy noise 4.7\% of invoice numbers were not read and are routed to a reviewer. The images come from the layouts the extractor was developed on, so these figures are optimistic for real scans.
+
+\subsection{T3: The Score Decides What the Sample Finds}
+Table~\ref{tab:t3} reports errors found and misstatement value captured.
+
+\begin{table}[t]
+\caption{T3: Errors Found (Err.) and Share of Misstatement Value Captured (Val.), Mean of Five Seeds; About 188 Errors Among 7,830 Candidates}\label{tab:t3}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$K=50$} & \multicolumn{2}{c}{$K=100$} & \multicolumn{2}{c}{$K=200$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ILP with score & Err. & Val. & Err. & Val. & Err. & Val. \\
+\midrule
+Random score & 1.8 & .01 & 3.2 & .02 & 6.4 & .04 \\
+Isolation Forest & 24.0 & .15 & 28.0 & .15 & 33.4 & .19 \\
+Rules (optimistic) & 33.4 & .35 & 71.0 & .54 & 133.8 & .80 \\
+LightGBM, all & 50.0 & .33 & 99.4 & .57 & 137.2 & .86 \\
+Oracle & 50.0 & .30 & 100.0 & .59 & 156.8 & .83 \\
+\midrule
+Value-weighted sel.$^\ast$ & 2.6 & .07 & 5.4 & .18 & 18.4 & .54 \\
+Random selection$^\ast$ & 0.8 & .00 & 1.8 & .01 & 5.8 & .03 \\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\scriptsize $^\ast$Do not use the risk score; runs paired with the LightGBM runs.}
+\end{tabular}
+\end{table}
+
+With LightGBM scores, all 50 items of a 50-item sample are errors, against 2.6 for value-weighted and 0.8 for random selection. Value-weighted selection captures more misstatement \emph{value} as $K$ grows (54\% at $K=200$) because it targets large items, but risk-based selection captures more (86\%) and finds 7.5 times as many errors. Greedy stayed within 0.012\% of the ILP optimum in every run, and the ILP needed at most 5.1\,s for 7,830 candidates. Plain top-$K$ violated the customer or month constraints in 72 of 75 runs. The constraints have a cost: at $K=200$ an oracle finds 188 errors without them but 157 with them. The gap between LightGBM (137) and the constrained oracle (157) at $K=200$ is the headroom left for better detectors.
+
+\section{End-to-End Audit Pipeline}\label{sec:pipeline}
+The pipeline reads documents, links them to the ledger, scores risk and selects the sample; it raises alerts and leaves decisions to the auditor. It was developed on \emph{Bench-v2}, a development benchmark of 4,000 invoices drawn from Microsoft's Wide World Importers sample database of a fictional company~\cite{wwi}, with 300 injected errors of three types (cut-off, occurrence, duplicate) whose variants differ between training and test. Bench-v2 is far from Vietnamese invoice behaviour (Table~\ref{tab:fid}), which is why VietRevAudit is calibrated to a real register. The pipeline's components are reused in T1 and T3. Table~\ref{tab:models} lists the models and their main results.
+
+\begin{table*}[t]
+\caption{Models of the End-to-End Pipeline and Their Main Measured Results}\label{tab:models}
+\centering\footnotesize
+\begin{tabular}{@{}p{2.0cm}p{5.4cm}p{3.5cm}p{5.6cm}@{}}
+\toprule
+Stage & Models compared & Data & Main result \\
+\midrule
+Document OCR & Tesseract (\texttt{vie}, page segmentation mode 6) with preprocessing (red channel, background division, 3,100\,px width, 2\,px blur) and per-field confidence thresholds; PaddleOCR PP-OCRv5 & Rendered Vietnamese invoices and delivery notes, 5 noise levels, 4 fonts plus an unseen font & Held-out set (1,080 fields): F1 99.4\%, no silent error. 500 images: Tesseract F1 0.941, PaddleOCR 0.391--0.423 \\
+OCR, external data & Tesseract \texttt{vie} and \texttt{eng}; PaddleOCR & DocILE (100 documents); MC-OCR and UIT receipts (60 images each) & DocILE fields whose tokens all appear in the OCR text: 73.4\% / 83.7\% / 95.6\%. Receipt lines read by Tesseract: 55.9\% / 29.5\% \\
+Matching & Exact keys, then fuzzy match (same customer, $\pm$1\% amount, $\pm$7 days, string similarity) & Bench-v2 ledger with 5--30\% injected key noise & Precision $\ge$98.2\%, recall 83.6--97.3\%; no wrong link accepted automatically \\
+Rules & 8 signals for cut-off, occurrence and duplicates & Bench-v2 & Recall 300/300, false positives 1.5\% (a consistency check) \\
+Risk score & Logistic model on 7 signals (rules, materiality, evidence gap, timing, anomaly) & Bench-v2 & Test AUROC 0.997 (a consistency check) \\
+Learned detectors & LightGBM; Isolation Forest; LightGBM with rule flags & Bench-v2, unseen error variants & LightGBM AUROC 0.705, recall 0.46 \\
+Learned detectors & LightGBM; Isolation Forest & Online Retail II~\cite{onlineretail}, cancellation as proxy label & LightGBM AUROC 0.792 on leakage-screened features \\
+Detection & Rules; Isolation Forest; LightGBM; logistic regression; random forest & VietRevAudit (T2) & Recall@3\% up to 0.91 (Section~\ref{sec:results}) \\
+Sampling & Greedy; CP-SAT ILP; QAOA; random; value-weighted & Bench-v2; VietRevAudit (T3); real register & Greedy within 0.012\% of the ILP (Sections~\ref{sec:results} and~\ref{sec:quantum}) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Document AI}
+The extractor classifies the document, locates fields by diacritic-insensitive label matching, reconciles buyer names with the customer master, cross-checks VAT, and flags fields below a per-field confidence threshold for review. Thresholds are learned on a development set by minimizing 50 times the number of silent errors plus the number of flagged fields. On 900 test images (4,050 fields) the customer master reduced silent wrong names from 59 to 0. Preprocessing raised development F1 from 89.4\% to 98.3\%, and from 43.0\% to 99.1\% on images with a red stamp. A first calibration on one font failed on other fonts (silent errors rose from 9 to 20), so thresholds were recalibrated on four fonts. On a held-out set with an unseen font, F1 was 99.4\% with no silent error, and 26.7\% of images still went to review.
+
+In our pipeline PaddleOCR scored far below Tesseract (F1 0.39--0.42 versus 0.94 on 500 images). Its Latin recognition model lost Vietnamese diacritics on field labels: in none of the 500 images were the labels for net amount, total and VAT read intact. On the mostly English DocILE pages, by contrast, PaddleOCR's text contained all tokens of more fields than Tesseract's (95.6\% versus 83.7\%), a measure of reading rather than of field extraction. The OCR engine must therefore match the language and the pipeline.
+
+\subsection{Matching and Risk Scoring}
+Documents are linked to ledger entries by exact keys and then by fuzzy matching. Only exact, unique links are accepted automatically; every other link is routed to review. With 30\% of ledger keys perturbed, precision stayed at 98.2\% and recall fell to 83.6\%; 148 proposed links pointed to decoy entries, and all of them were routed to review.
+
+On Bench-v2 the rules catch every injected error because the errors were defined by the same rules, and the logistic risk score built on those rules reaches a test AUROC of 0.997; both are consistency checks. A LightGBM detector trained on one variant of each error type generalized poorly to unseen variants (AUROC 0.705, recall 0.46), missing three of five unseen subtypes and raising no alert at year-end. On Online Retail II, LightGBM reached AUROC 0.950 with all features, a result we rejected because invoice-grouping features leak the label. On leakage-screened features it reached AUROC 0.792 and average precision 0.082, about five times the 0.017 of random ranking, for a proxy label rather than an audit error. These results motivate the multi-source, multi-variant design of VietRevAudit.
+
+\subsection{Run on the Real Register}
+The pipeline was run on the 2025 register used for calibration (5,367 invoices, 4,560 revenue-ledger entries, 205 customers). The register has no labels and no delivery notes, so accuracy is not measured, and the occurrence and cut-off rules are disabled rather than allowed to flag every invoice. A materiality split using the auditor's working-paper threshold sends 179 transactions, covering 84.2\% of recorded sales, to full testing; reconciling the working-paper revenue with the register total is still open, so this share is provisional. The 231 transactions marked high risk all came from one duplicate signal and await review. Selecting 20 items from the 300 highest-risk candidates under the constraints of~(\ref{eq:samp}) took the ILP 0.16\,s. In a document test, ledger rows of the real register and of Bench-v2 were rendered as invoices, 25\% of them altered in date or amount, and read back: of 360 images, 181 (50\%) were reconciled automatically, two unaltered images raised false alarms, and none of the 93 altered images passed unnoticed, although 36 of them needed a reviewer to confirm.
+
+\subsection{Prototype}
+A Streamlit application with six pages (data, risk table, evidence chain, documents, sampling, working-paper export) packages the pipeline. It runs in a Docker image that includes Tesseract and its Vietnamese model, and it was deployed without real data on a small Linux server for demonstration.
+
+\section{Quantum Optimization of Audit Sampling}\label{sec:quantum}
+\textbf{Formulation.} Problem~(\ref{eq:samp}) becomes a QUBO by adding an integer slack variable to each inequality, encoding it in binary, and penalizing squared constraint violations with weight $P$:
+\begin{equation}
+\begin{split}
+\min_{x,s}\; & -\textstyle\sum_i r_i x_i + P\Big[\big(\textstyle\sum_i x_i-K\big)^2 \\
+& + \textstyle\sum_c\big(\sum_{i\in I_c}x_i+s_c-m\big)^2 \\
+& + \textstyle\sum_t\big(\sum_{i\in I_t}x_i-s_t-1\big)^2\Big].
+\end{split}
+\label{eq:qubo}
+\end{equation}
+Constraints that cannot bind are dropped. A slack of range $R$ needs $\lfloor\log_2 R\rfloor+1$ qubits, so an instance with $n$ candidates needs $n$ qubits, plus two for each customer with more than two candidates, plus the month slacks. We used $P=1$, the smallest value for which adding an item beyond $K$ cannot raise the objective when $r_i\le1$, and compared it with $P=2$.
+
+\textbf{Solver and simulator.} We build the circuit with Qiskit~\cite{qiskit} (QAOA ansatz with $p=3$ layers and the standard $X$ mixer), optimize the $2p$ angles with COBYLA~\cite{cobyla} (100 iterations, 1,024 shots per evaluation), and return the highest-risk \emph{feasible} bitstring among the final shots, or the lowest-energy one if none is feasible. Qiskit Aer runs at 26 qubits did not complete within our memory and time limits on a 7.3\,GiB laptop, so we wrote a statevector simulator that exploits the diagonal cost Hamiltonian: the energies of all $2^N$ bitstrings are precomputed once, each cost layer is an elementwise phase, and the mixer is a layer of single-qubit rotations. It runs on a 4\,GiB laptop GPU up to 27 qubits and agrees with Qiskit's exact statevector at $p=1$ and $p=3$. All runs are noise-free classical simulations.
+
+\textbf{Results on Bench-v2.} Table~\ref{tab:qaoa} summarizes 79 instances: 40 drawn from the top-risk tail (A) and 39 from the whole population (C); the 40 A instances were also run with $P=2$. In A all risks lie in 0.945--1.0, so every method has a mean gap below 1\% (random and value-weighted selection reach at most 2.3\%), and this setting cannot distinguish methods. In C, QAOA's mean gap grows from 0\% at $n=8$ to 17.5\% at $n=20$, with three runs far from optimal. Slack qubits explain feasibility: QAOA was feasible on all 53 instances that need no slack and on 21 of the 26 that do, and every infeasible run had no feasible shot at all. Raising $P$ to 2 did not improve feasibility (38 of 40 in both cases). In an end-to-end comparison over seven scorers (35 runs per size, Aer simulator), QAOA's sample precision equalled the ILP's in 19 of 21 cells. On the real register (8 candidates, $K=3$, five seeds) QAOA matched the ILP every time.
+
+\begin{table}[t]
+\caption{QAOA ($p=3$) Versus the Exact ILP on Bench-v2: Qubits, Feasible Runs and Optimality Gap (Mean / Max, \%)}\label{tab:qaoa}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{A: top-risk pool} & \multicolumn{3}{c}{C: whole population} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$n$ & Qubits & Feas. & Gap & Qubits & Feas. & Gap \\
+\midrule
+8 & 8--11 & 10/10 & 0.01 / 0.05 & 8 & 10/10 & 0.00 / 0.00 \\
+12 & 12--16 & 10/10 & 0.12 / 0.34 & 12 & 10/10 & 0.58 / 3.51 \\
+16 & 16--22 & 10/10 & 0.19 / 0.47 & 16--20 & 9/10 & 6.04 / 47.2 \\
+20 & 20--27 & 8/10 & 0.34 / 0.84 & 20--27 & 7/9 & 17.5 / 87.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Results on VietRevAudit.} We repeated the study on T3 with LightGBM scores (Aer, at most 24 qubits, five instances per size, Qiskit 2.6.1). On shortlists of the highest-ranked candidates ($n=8$, 12 and 16), QAOA was feasible in 14 of 15 runs with gaps of at most 0.04\%, because these candidates have nearly equal scores. On shortlists drawn at random, where scores differ and the constraints bind, QAOA was feasible in every run, but its mean gap grew from 1.4\% ($n=8$) to 3.8\% ($n=12$) and 9.2\% ($n=16$), with a maximum of 20.2\%. At $n=20$ three of five instances needed 26--28 qubits and were not run; the other two had gaps of 7.8\% and 0\%. Greedy reached the ILP optimum on every one of these instances.
+
+\textbf{Control: uniform random bitstrings.} Because 1,024 shots nearly enumerate the feasible region of an 8--12-qubit problem, we also drew uniformly random bitstrings with the same post-selection. With 1,024 samples, the size of QAOA's final measurement, the mean gaps on the random shortlists were 0.0\%, 4.4\% and 10.1\% for $n=8$, 12 and 16, close to QAOA's 1.4\%, 3.8\% and 9.2\%. With 102,400 samples, the total number of shots QAOA used over its 100 evaluations, they fell to 0.0\%, 0.0\% and 0.2\% (1.5\% at $n=20$). At these sizes, the optimized circuits therefore did not concentrate probability on good solutions more effectively than uniform sampling.
+
+\textbf{Cost and conditions for an advantage.} Simulation time grows exponentially with the number of qubits (median 27\,s at 24 qubits and 237\,s at 27). On VietRevAudit QAOA took 2.6--95\,s on average per size, against about 0.01--0.03\,s for the ILP, and in the end-to-end comparison it was 216, 436 and 1,591 times slower than the ILP for $n=8$, 12 and 16. These are costs of classical simulation, not of quantum hardware. Exact and greedy solvers handled the full 7,830-candidate problem in seconds. QAOA could become useful for audit sampling only if exact solvers stopped reaching optimality in acceptable time on realistic sampling problems \emph{and} quantum hardware could run the required circuits at scale; neither condition holds at the sizes studied here. Our conclusions are limited to $p=3$, the standard mixer and the penalty encoding. Constraint-preserving mixers~\cite{hadfield}, which enforce $\sum_i x_i=K$ without a penalty, and warm starts~\cite{egger} are natural next steps, and our formulation, simulator and baselines provide a reproducible point of comparison for them.
+
+\section{Implications for Audit Practice}\label{sec:econ}
+The cost of an audit test is mostly reviewer time per selected item, so we read the results as errors found per reviewed item and as the share of material a reviewer must handle. Three implications follow. First, the quality of the sample is set by the evidence and the risk score: on T3, risk-based selection with LightGBM scores finds 50 errors in a 50-item sample, against 2.6 for value-weighted and 0.8 for random selection, and on Bench-v2 the precision of the final sample varied by 8--19 percentage points across scorers but by at most 2.7 points across optimizers, while training and scoring all models took 0.43\,s. Second, audit constraints matter and are cheap to satisfy: unconstrained top-$K$ violated them in almost every run, while greedy and the ILP satisfied them within seconds. Third, value-weighted selection remains useful for capturing large misstatements, yet risk-based selection captured a larger share of misstatement value at every sample size we tested. We did not measure reviewer time, so we do not convert these results into monetary savings.
+
+\section{Limitations}
+\begin{itemize}
+\item One real source and one industry: fidelity is measured only for the invoice-level behaviour of the calibrated company; cross-source behaviour and the other industries are designed, and synthetic-to-real transfer was not tested.
+\item Error types, levels and hard negatives were designed by the authors. Completeness (unrecorded revenue) is not covered, six types are detectable by one cross-source comparison once the evidence is present, and the levels do not separate difficulty for the full model.
+\item Few seeds: three at scale S and one at scale M. QAOA cells contain 2--10 instances, so differences such as 7/9 versus 9/10 are not significant.
+\item The released statistics are not a formal differential-privacy guarantee.
+\item OCR results come from rendered documents with known layouts, not real scans. The receipt datasets were used internally only, because their licences were unclear.
+\item No accuracy is measured on the real register, which has no labels and no delivery notes.
+\item QAOA was simulated without noise, with the standard mixer and penalty encoding; no hardware results are reported.
+\end{itemize}
+
+\section{Conclusion}
+VietRevAudit provides linked, multi-source revenue-audit data with assertion-mapped, levelled misstatements and hard negatives, calibrated to real aggregate statistics, and reports where its fidelity falls short. On it, the same learner goes from 0.10 to 0.88 recall as evidence sources are added, constrained risk-based sampling finds far more errors than value-weighted or random selection, and the choice of optimizer, classical or quantum, matters little once the constraints are met. The end-to-end pipeline runs on real Vietnamese records, and the quantum study contributes a QUBO formulation of audit sampling and baselines against which future quantum hardware can be measured.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

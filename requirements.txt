@@ -1,0 +1,35 @@
+# Các gói mà mã nguồn import trực tiếp, ghim theo môi trường đã chạy test
+# (Python 3.11.4, venv revenue-audit, pip freeze ngày 2026-11-13).
+#
+# Ngoài pip:
+# - Tesseract 5 và vie.traineddata cho revenue_audit/docai (đặt TESSDATA_PREFIX).
+# - torch (bản CUDA) chỉ cần cho bộ mô phỏng QAOA "diag" trên GPU
+#   (revenue_audit/sampling/qaoa_diag.py); không nằm trong venv này.
+
+# Dữ liệu và tính toán
+numpy==2.4.6
+pandas==3.1.0
+scikit-learn==1.9.1
+lightgbm==4.7.0
+RapidFuzz==3.14.6
+openpyxl==3.1.5
+
+# Chọn mẫu: ILP và QAOA mô phỏng
+ortools==9.15.6755
+qiskit==2.6.1
+qiskit-aer==0.18.2
+qiskit-algorithms==0.4.0
+qiskit-optimization==0.7.0
+
+# Chứng từ: sinh PDF, dựng ảnh, OCR
+reportlab==5.1.0
+pymupdf==2.1
+pillow==13.0.0
+pytesseract==0.3.13
+
+# Ứng dụng tương tác
+streamlit==1.66.1
+altair==6.3.0
+
+# Kiểm thử
+pytest==9.2.0

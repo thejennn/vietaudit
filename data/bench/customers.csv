@@ -1,0 +1,161 @@
+customer_id,name,region
+C0001,Khách hàng 0001,Miền Bắc
+C0002,Khách hàng 0002,Tây Nguyên
+C0003,Khách hàng 0003,Miền Nam
+C0004,Khách hàng 0004,Miền Bắc
+C0005,Khách hàng 0005,Miền Trung
+C0006,Khách hàng 0006,Miền Nam
+C0007,Khách hàng 0007,Tây Nguyên
+C0008,Khách hàng 0008,Tây Nguyên
+C0009,Khách hàng 0009,Miền Nam
+C0010,Khách hàng 0010,Đồng bằng sông Cửu Long
+C0011,Khách hàng 0011,Miền Nam
+C0012,Khách hàng 0012,Miền Bắc
+C0013,Khách hàng 0013,Tây Nguyên
+C0014,Khách hàng 0014,Miền Nam
+C0015,Khách hàng 0015,Miền Nam
+C0016,Khách hàng 0016,Miền Nam
+C0017,Khách hàng 0017,Miền Bắc
+C0018,Khách hàng 0018,Đồng bằng sông Cửu Long
+C0019,Khách hàng 0019,Đồng bằng sông Cửu Long
+C0020,Khách hàng 0020,Miền Trung
+C0021,Khách hàng 0021,Miền Bắc
+C0022,Khách hàng 0022,Tây Nguyên
+C0023,Khách hàng 0023,Miền Bắc
+C0024,Khách hàng 0024,Miền Nam
+C0025,Khách hàng 0025,Tây Nguyên
+C0026,Khách hàng 0026,Tây Nguyên
+C0027,Khách hàng 0027,Miền Trung
+C0028,Khách hàng 0028,Miền Nam
+C0029,Khách hàng 0029,Miền Nam
+C0030,Khách hàng 0030,Tây Nguyên
+C0031,Khách hàng 0031,Đồng bằng sông Cửu Long
+C0032,Khách hàng 0032,Miền Trung
+C0033,Khách hàng 0033,Miền Nam
+C0034,Khách hàng 0034,Đồng bằng sông Cửu Long
+C0035,Khách hàng 0035,Miền Bắc
+C0036,Khách hàng 0036,Tây Nguyên
+C0037,Khách hàng 0037,Miền Nam
+C0038,Khách hàng 0038,Tây Nguyên
+C0039,Khách hàng 0039,Miền Trung
+C0040,Khách hàng 0040,Miền Nam
+C0041,Khách hàng 0041,Đồng bằng sông Cửu Long
+C0042,Khách hàng 0042,Miền Bắc
+C0043,Khách hàng 0043,Tây Nguyên
+C0044,Khách hàng 0044,Miền Bắc
+C0045,Khách hàng 0045,Tây Nguyên
+C0046,Khách hàng 0046,Miền Nam
+C0047,Khách hàng 0047,Đồng bằng sông Cửu Long
+C0048,Khách hàng 0048,Đồng bằng sông Cửu Long
+C0049,Khách hàng 0049,Miền Trung
+C0050,Khách hàng 0050,Tây Nguyên
+C0051,Khách hàng 0051,Đồng bằng sông Cửu Long
+C0052,Khách hàng 0052,Đồng bằng sông Cửu Long
+C0053,Khách hàng 0053,Tây Nguyên
+C0054,Khách hàng 0054,Tây Nguyên
+C0055,Khách hàng 0055,Miền Nam
+C0056,Khách hàng 0056,Miền Trung
+C0057,Khách hàng 0057,Miền Nam
+C0058,Khách hàng 0058,Miền Nam
+C0059,Khách hàng 0059,Miền Bắc
+C0060,Khách hàng 0060,Miền Trung
+C0061,Khách hàng 0061,Miền Nam
+C0062,Khách hàng 0062,Tây Nguyên
+C0063,Khách hàng 0063,Đồng bằng sông Cửu Long
+C0064,Khách hàng 0064,Miền Bắc
+C0065,Khách hàng 0065,Miền Nam
+C0066,Khách hàng 0066,Miền Nam
+C0067,Khách hàng 0067,Miền Bắc
+C0068,Khách hàng 0068,Tây Nguyên
+C0069,Khách hàng 0069,Tây Nguyên
+C0070,Khách hàng 0070,Miền Trung
+C0071,Khách hàng 0071,Đồng bằng sông Cửu Long
+C0072,Khách hàng 0072,Miền Trung
+C0073,Khách hàng 0073,Đồng bằng sông Cửu Long
+C0074,Khách hàng 0074,Miền Bắc
+C0075,Khách hàng 0075,Đồng bằng sông Cửu Long
+C0076,Khách hàng 0076,Đồng bằng sông Cửu Long
+C0077,Khách hàng 0077,Đồng bằng sông Cửu Long
+C0078,Khách hàng 0078,Miền Nam
+C0079,Khách hàng 0079,Miền Bắc
+C0080,Khách hàng 0080,Miền Nam
+C0081,Khách hàng 0081,Đồng bằng sông Cửu Long
+C0082,Khách hàng 0082,Miền Nam
+C0083,Khách hàng 0083,Miền Nam
+C0084,Khách hàng 0084,Miền Trung
+C0085,Khách hàng 0085,Miền Trung
+C0086,Khách hàng 0086,Miền Bắc
+C0087,Khách hàng 0087,Tây Nguyên
+C0088,Khách hàng 0088,Tây Nguyên
+C0089,Khách hàng 0089,Tây Nguyên
+C0090,Khách hàng 0090,Đồng bằng sông Cửu Long
+C0091,Khách hàng 0091,Đồng bằng sông Cửu Long
+C0092,Khách hàng 0092,Miền Nam
+C0093,Khách hàng 0093,Miền Nam
+C0094,Khách hàng 0094,Miền Bắc
+C0095,Khách hàng 0095,Miền Trung
+C0096,Khách hàng 0096,Tây Nguyên
+C0097,Khách hàng 0097,Tây Nguyên
+C0098,Khách hàng 0098,Đồng bằng sông Cửu Long
+C0099,Khách hàng 0099,Miền Trung
+C0100,Khách hàng 0100,Miền Trung
+C0101,Khách hàng 0101,Miền Trung
+C0102,Khách hàng 0102,Miền Nam
+C0103,Khách hàng 0103,Miền Nam
+C0104,Khách hàng 0104,Tây Nguyên
+C0105,Khách hàng 0105,Miền Trung
+C0106,Khách hàng 0106,Miền Trung
+C0107,Khách hàng 0107,Tây Nguyên
+C0108,Khách hàng 0108,Tây Nguyên
+C0109,Khách hàng 0109,Miền Bắc
+C0110,Khách hàng 0110,Miền Nam
+C0111,Khách hàng 0111,Miền Bắc
+C0112,Khách hàng 0112,Tây Nguyên
+C0113,Khách hàng 0113,Tây Nguyên
+C0114,Khách hàng 0114,Đồng bằng sông Cửu Long
+C0115,Khách hàng 0115,Miền Nam
+C0116,Khách hàng 0116,Miền Nam
+C0117,Khách hàng 0117,Miền Bắc
+C0118,Khách hàng 0118,Miền Nam
+C0119,Khách hàng 0119,Tây Nguyên
+C0120,Khách hàng 0120,Miền Trung
+C0121,Khách hàng 0121,Miền Bắc
+C0122,Khách hàng 0122,Miền Bắc
+C0123,Khách hàng 0123,Tây Nguyên
+C0124,Khách hàng 0124,Tây Nguyên
+C0125,Khách hàng 0125,Tây Nguyên
+C0126,Khách hàng 0126,Miền Bắc
+C0127,Khách hàng 0127,Miền Bắc
+C0128,Khách hàng 0128,Tây Nguyên
+C0129,Khách hàng 0129,Tây Nguyên
+C0130,Khách hàng 0130,Miền Bắc
+C0131,Khách hàng 0131,Tây Nguyên
+C0132,Khách hàng 0132,Miền Trung
+C0133,Khách hàng 0133,Đồng bằng sông Cửu Long
+C0134,Khách hàng 0134,Miền Nam
+C0135,Khách hàng 0135,Tây Nguyên
+C0136,Khách hàng 0136,Miền Trung
+C0137,Khách hàng 0137,Miền Bắc
+C0138,Khách hàng 0138,Miền Nam
+C0139,Khách hàng 0139,Miền Nam
+C0140,Khách hàng 0140,Miền Bắc
+C0141,Khách hàng 0141,Miền Trung
+C0142,Khách hàng 0142,Tây Nguyên
+C0143,Khách hàng 0143,Miền Nam
+C0144,Khách hàng 0144,Miền Bắc
+C0145,Khách hàng 0145,Miền Nam
+C0146,Khách hàng 0146,Đồng bằng sông Cửu Long
+C0147,Khách hàng 0147,Đồng bằng sông Cửu Long
+C0148,Khách hàng 0148,Miền Nam
+C0149,Khách hàng 0149,Đồng bằng sông Cửu Long
+C0150,Khách hàng 0150,Miền Trung
+C0151,Khách hàng 0151,Miền Trung
+C0152,Khách hàng 0152,Miền Bắc
+C0153,Khách hàng 0153,Miền Nam
+C0154,Khách hàng 0154,Miền Trung
+C0155,Khách hàng 0155,Miền Trung
+C0156,Khách hàng 0156,Tây Nguyên
+C0157,Khách hàng 0157,Miền Bắc
+C0158,Khách hàng 0158,Miền Trung
+C0159,Khách hàng 0159,Tây Nguyên
+C0160,Khách hàng 0160,Đồng bằng sông Cửu Long
